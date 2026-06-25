@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Heart Disease Risk Assessment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Roboto',sans-serif;
+}
+
+body{
+    background:#f0ebf8;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+}
+
+.header{
+    background:white;
+    border-top:12px solid #673ab7;
+    padding:30px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.header h1{
+    margin-bottom:10px;
+    color:#202124;
+}
+
+.header p{
+    color:#5f6368;
+    line-height:1.6;
+}
+
+.question-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.question-card h3{
+    margin-bottom:12px;
+    color:#202124;
+    font-weight:500;
+}
+
+.required{
+    color:red;
+}
+
+.help-text{
+    color:#5f6368;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.option{
+    margin:12px 0;
+}
+
+.option label{
+    margin-left:10px;
+    cursor:pointer;
+}
+
+.option-desc{
+    margin-left:28px;
+    color:#5f6368;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+input[type="number"]{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-bottom:2px solid #dadce0;
+    font-size:16px;
+}
+
+input[type="number"]:focus{
+    outline:none;
+    border-bottom:2px solid #673ab7;
+}
+
+details{
+    margin-top:15px;
+    background:#f8f9fa;
+    padding:12px;
+    border-radius:8px;
+}
+
+summary{
+    cursor:pointer;
+    color:#673ab7;
+    font-weight:500;
+}
+
+.submit-btn{
+    background:#673ab7;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#5e35b1;
+}
+
+.disclaimer{
+    background:#fff8e1;
+    border-left:5px solid #ffc107;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+
+.disclaimer h3{
+    margin-bottom:10px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#5f6368;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:20px 10px;
+    }
+
+    .header,
+    .question-card{
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1> Heart Disease Risk Assessment</h1>
+
+<p>
+This assessment uses a Machine Learning model to estimate your risk of heart disease.
+Please answer all questions accurately for the most reliable prediction.
+</p>
+
+</div>
+
+<form action="/predict" method="POST">
+
+<!-- AGE -->
+
+<div class="question-card">
+
+<h3>Age <span class="required">*</span></h3>
+
+<p class="help-text">
+Enter your current age in years. Heart disease risk generally increases with age.
+</p>
+
+<input type="number"
+name="age"
+placeholder="Example: 45"
+required>
+
+</div>
+
+<!-- GENDER -->
+
+<div class="question-card">
+
+<h3>Gender <span class="required">*</span></h3>
+
+<p class="help-text">
+Select your biological sex. Some heart disease risk factors vary between males and females.
+</p>
+
+<div class="option">
+<input type="radio" name="sex" value="M" required>
+<label>Male</label>
+</div>
+
+<div class="option">
+<input type="radio" name="sex" value="F">
+<label>Female</label>
+</div>
+
+</div>
+
+<!-- CHEST PAIN -->
+
+<div class="question-card">
+
+<h3>Chest Pain Type <span class="required">*</span></h3>
+
+<p class="help-text">
+Choose the option that best describes your chest discomfort.
+</p>
+
+<div class="option">
+<input type="radio" name="chest_pain" value="TA" required>
+<label>Typical Angina</label>
+</div>
+
+<p class="option-desc">
+Chest pain triggered by physical activity and relieved by rest.
+</p>
+
+<div class="option">
+<input type="radio" name="chest_pain" value="ATA">
+<label>Atypical Angina</label>
+</div>
+
+<p class="option-desc">
+Chest pain that does not follow the typical angina pattern.
+</p>
+
+<div class="option">
+<input type="radio" name="chest_pain" value="NAP">
+<label>Non-Anginal Pain</label>
+</div>
+
+<p class="option-desc">
+Chest discomfort generally not related to heart disease.
+</p>
+
+<div class="option">
+<input type="radio" name="chest_pain" value="ASY">
+<label>Asymptomatic</label>
+</div>
+
+<p class="option-desc">
+No chest pain symptoms.
+</p>
+
+</div>
+
+<!-- BP -->
+
+<div class="question-card">
+
+<h3>Resting Blood Pressure <span class="required">*</span></h3>
+
+<p class="help-text">
+Blood pressure measured while sitting and resting.
+Normal value is usually below 120 mmHg.
+</p>
+
+<input type="number"
+name="resting_bp"
+placeholder="Example: 120"
+required>
+
+</div>
+
+<!-- CHOLESTEROL -->
+
+<div class="question-card">
+
+<h3>Cholesterol Level <span class="required">*</span></h3>
+
+<p class="help-text">
+Total cholesterol from a blood test.
+High cholesterol can increase heart disease risk.
+</p>
+
+<input type="number"
+name="cholesterol"
+placeholder="Example: 180"
+required>
+
+</div>
+
+<!-- FASTING BS -->
+
+<div class="question-card">
+
+<h3>Fasting Blood Sugar > 120 mg/dL <span class="required">*</span></h3>
+
+<p class="help-text">
+Indicates whether your fasting blood sugar exceeds 120 mg/dL.
+</p>
+
+<div class="option">
+<input type="radio" name="fasting_bs" value="0" required>
+<label>No</label>
+</div>
+
+<div class="option">
+<input type="radio" name="fasting_bs" value="1">
+<label>Yes</label>
+</div>
+
+</div>
+
+<!-- ECG -->
+
+<div class="question-card">
+
+<h3>Resting ECG Result <span class="required">*</span></h3>
+
+<p class="help-text">
+Electrocardiogram result measured while resting.
+</p>
+
+<div class="option">
+<input type="radio" name="resting_ecg" value="Normal" required>
+<label>Normal</label>
+</div>
+
+<div class="option">
+<input type="radio" name="resting_ecg" value="ST">
+<label>ST Abnormality</label>
+</div>
+
+<div class="option">
+<input type="radio" name="resting_ecg" value="LVH">
+<label>Left Ventricular Hypertrophy (LVH)</label>
+</div>
+
+<details>
+<summary>Where can I find this information?</summary>
+
+<p>
+You can find this in your ECG report provided by a hospital or diagnostic center.
+</p>
+
+</details>
+
+</div>
+
+<!-- MAX HR -->
+
+<div class="question-card">
+
+<h3>Maximum Heart Rate <span class="required">*</span></h3>
+
+<p class="help-text">
+Highest heart rate achieved during exercise or stress testing.
+</p>
+
+<input type="number"
+name="max_hr"
+placeholder="Example: 150"
+required>
+
+</div>
+
+<!-- ANGINA -->
+
+<div class="question-card">
+
+<h3>Exercise Induced Angina <span class="required">*</span></h3>
+
+<p class="help-text">
+Do you experience chest pain during physical activity?
+</p>
+
+<div class="option">
+<input type="radio" name="exercise_angina" value="Y" required>
+<label>Yes</label>
+</div>
+
+<div class="option">
+<input type="radio" name="exercise_angina" value="N">
+<label>No</label>
+</div>
+
+</div>
+
+<!-- OLDPEAK -->
+
+<div class="question-card">
+
+<h3>ST Depression (Oldpeak) <span class="required">*</span></h3>
+
+<p class="help-text">
+Measurement from an exercise ECG test indicating ST segment depression.
+</p>
+
+<input type="number"
+step="0.1"
+name="oldpeak"
+placeholder="Example: 1.5"
+required>
+
+<details>
+<summary>Where can I find this value?</summary>
+
+<p>
+This value is available in a treadmill test (TMT) or stress ECG report.
+</p>
+
+</details>
+
+</div>
+
+<!-- ST SLOPE -->
+
+<div class="question-card">
+
+<h3>ST Slope <span class="required">*</span></h3>
+
+<p class="help-text">
+Describes the slope of the ECG ST segment during exercise.
+</p>
+
+<div class="option">
+<input type="radio" name="st_slope" value="Up" required>
+<label>Up</label>
+</div>
+
+<p class="option-desc">
+Usually associated with healthier cardiac function.
+</p>
+
+<div class="option">
+<input type="radio" name="st_slope" value="Flat">
+<label>Flat</label>
+</div>
+
+<p class="option-desc">
+May indicate potential abnormalities.
+</p>
+
+<div class="option">
+<input type="radio" name="st_slope" value="Down">
+<label>Down</label>
+</div>
+
+<p class="option-desc">
+Often associated with higher cardiac risk.
+</p>
+
+</div>
+
+<div class="disclaimer">
+
+<h3>Medical Disclaimer</h3>
+
+<p>
+This assessment is generated using a Machine Learning model and is intended for educational purposes only.
+It should not be considered a substitute for professional medical advice, diagnosis, or treatment.
+</p>
+
+</div>
+
+<button class="submit-btn" type="submit">
+Analyze Heart Risk
+</button>
+
+</form>
+
+<div class="footer">
+
+<p>
+Heart Disease Risk Assessment System | KNN Classifier
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

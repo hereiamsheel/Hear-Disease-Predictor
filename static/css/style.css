@@ -1,0 +1,45 @@
+body{
+background:#f0ebf8;
+font-family:Roboto,sans-serif;
+padding:30px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+}
+
+.question-card{
+background:white;
+padding:24px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.submit-btn{
+background:#673ab7;
+color:white;
+border:none;
+padding:14px 30px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.result-card{
+max-width:800px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.btn{
+display:inline-block;
+padding:12px 20px;
+background:#673ab7;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
